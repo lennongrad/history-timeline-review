@@ -1,0 +1,21 @@
+<div id='container' [dragula]="'MANY_ITEMS'" [(dragulaModel)]='group'>
+    <div class="event" *ngFor='let item of group'>
+        <div class="event-name">{{item[1]}}</div>
+        <div class="event-year" [class.revealed]="answersRevealed">{{item[0]}} ({{item[2]}})</div>
+    </div>
+</div>
+
+<div id="results" [style.color]="resultColor">
+    {{resultsString}}
+</div>
+
+<div id="check-buttons">
+    <button (click)="checkAnswers()">Check Answers</button>
+    <button (click)="revealAnswers()">Reveal Answers</button>
+</div>
+
+<div id="challenge-buttons">
+    <button (click)="newChallenge('Easy')">Easy</button>
+    <button (click)="newChallenge('Medium')">Medium</button>
+    <button (click)="newChallenge('Hard')">Hard</button>
+</div>
